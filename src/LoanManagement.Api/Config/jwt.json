@@ -1,0 +1,7 @@
+{
+  "Jwt": {
+    "Key": "116f579df8f75c5f9de1be4df430140bf4640c2483356b609c5a4563529de791",
+    "Issuer": "https://localhost:7113",
+    "Audience": "https://localhost:7113"
+  }
+}
