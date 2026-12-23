@@ -1,6 +1,7 @@
 ﻿using LoanManagement.Application.Abstractions;
 using LoanManagement.Core.Entities;
-using Microsoft.Extensions.Configuration;
+using LoanManagement.Infrastructure.Settings;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -10,15 +11,16 @@ namespace LoanManagement.Infrastructure.Services.Authentication;
 
 public class JwtTokenService : ITokenService
 {
-    private readonly IConfiguration _configuration; //Use IOption
-    public JwtTokenService(IConfiguration configuration)
+    private readonly JwtSettings _jwtSettings;
+    public JwtTokenService(IOptions<JwtSettings> jwtSettings)
     {
-        _configuration = configuration;
+        _jwtSettings = jwtSettings.Value;
     }
 
     public string JwtTokenGeneration(User user, Role role)
     {
-        var key = Encoding.UTF8.GetBytes(_configuration.GetSection("Jwt")["Key"]);
+        //var key = Encoding.UTF8.GetBytes(_configuration.GetSection("Jwt")["Key"]);
+        var key = Encoding.UTF8.GetBytes(_jwtSettings.Key);
         var secretKey = new SymmetricSecurityKey(key);
         var signingCredentials = new SigningCredentials(secretKey, SecurityAlgorithms.HmacSha256);
 

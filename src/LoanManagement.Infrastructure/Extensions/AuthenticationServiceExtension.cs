@@ -1,5 +1,6 @@
 ﻿using LoanManagement.Application.Abstractions;
 using LoanManagement.Infrastructure.Services.Authentication;
+using LoanManagement.Infrastructure.Settings;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,6 +14,12 @@ public static class AuthenticationServiceExtension
 {
     public static IServiceCollection AddAuthenticationService (this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddOptions<JwtSettings>()
+            .Bind(configuration.GetSection(JwtSettings.CONFIG_SECTION));
+
+        var jwtSettings = configuration.GetSection(JwtSettings.CONFIG_SECTION).Get<JwtSettings>();
+
+
         services.AddAuthentication(options =>
         {
             options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -26,13 +33,12 @@ public static class AuthenticationServiceExtension
                    ValidateAudience = true,
                    ValidateLifetime = true,
                    ValidateIssuerSigningKey = true,
-                   ValidIssuer = "https://localhost:7113",
-                   ValidAudience = "https://localhost:7113", //Call it from Config
-                   //IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JWT:Key"]))
-                   IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration.GetSection("JWT")["Key"])) //rewrite this code
+                   ValidIssuer = jwtSettings.Issuer,
+                   ValidAudience = jwtSettings.Audience,
+                   IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Key))
                };
            });
-
+        
         services.AddScoped<ITokenService, JwtTokenService>();
 
         return services;

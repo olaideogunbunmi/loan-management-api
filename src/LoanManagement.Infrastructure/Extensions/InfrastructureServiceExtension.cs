@@ -2,6 +2,7 @@
 using LoanManagement.Infrastructure.Persistence;
 using LoanManagement.Infrastructure.Repositories;
 using LoanManagement.Infrastructure.Services;
+using LoanManagement.Infrastructure.Settings;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -14,12 +15,17 @@ public static class InfrastructureServiceExtension
 {
     public static IServiceCollection AddInfrastructureService (this IServiceCollection services, IConfiguration configuration)
     {
+        services.AddOptions<DbSettings>()
+            .Bind(configuration.GetSection(DbSettings.CONFIG_SECTION));
+
+        var dbSettings = configuration.GetSection(DbSettings.CONFIG_SECTION).Get<DbSettings>();
+
         //Calls Auth from inside here
         services.AddAuthenticationService(configuration);
 
         services.AddDbContext<ApplicationDbContext>(options =>
         {
-            options.UseSqlServer(configuration.GetSection("ConnectionStrings")["DefaultConnection"]);
+            options.UseSqlServer(dbSettings.DefaultConnection);
         });
 
 
