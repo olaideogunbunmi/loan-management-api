@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LoanManagement.Api/LoanManagement.Api.csproj" />
+    <Project Path="src/LoanManagement.Application/LoanManagement.Application.csproj" Id="7de3597a-b138-4f76-89d3-66be8e5aeb98" />
+    <Project Path="src/LoanManagement.Core/LoanManagement.Core.csproj" Id="78c1cf6d-16b9-4923-af1b-5822410a6244" />
+    <Project Path="src/LoanManagement.Infrastructure/LoanManagement.Infrastructure.csproj" Id="7c33060a-5855-4711-a543-5f90b0569672" />
+  </Folder>
+</Solution>
